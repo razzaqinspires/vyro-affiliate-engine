@@ -2,8 +2,10 @@
   "name": "vyro-affiliate-engine",
   "version": "0.1.0",
   "private": true,
-  "description": "AI-assisted affiliate content production and compliant publishing workflow",
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "npm run dev --workspace @vyro/dashboard",
     "build": "npm run build --workspaces --if-present",
@@ -13,5 +15,8 @@
     "db:generate": "npm run db:generate --workspace @vyro/api",
     "db:migrate": "npm run db:migrate --workspace @vyro/api"
   },
-  "engines": { "node": ">=22.0.0", "npm": ">=10.0.0" }
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
 }
