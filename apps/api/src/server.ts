@@ -1,0 +1,11 @@
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
+import { config } from "./config.js";
+import { publishToShopee } from "./publishing/shopee-publisher.js";
+const app=express();
+app.disable("x-powered-by"); app.use(helmet()); app.use(cors({origin:process.env.APP_URL??"http://localhost:3000"})); app.use(express.json({limit:"1mb"}));
+app.get("/health",(_req,res)=>res.json({status:"ok",service:"vyro-api",publishing:"disabled"}));
+app.get("/api/v1/status",(_req,res)=>res.json({version:"0.1.0",dailyVideoTarget:15,timezone:"Asia/Jakarta",shopeePublishing:"disabled"}));
+app.post("/api/v1/publishing/shopee",async(req,res)=>{const result=await publishToShopee(req.body);res.status(423).json(result);});
+app.listen(config.API_PORT,()=>console.log(`VYRO API listening on port ${config.API_PORT}`));
