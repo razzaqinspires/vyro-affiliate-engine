@@ -1,40 +1,34 @@
 # Operations
 
-## Current deployment
+## Runtime
 
-The Next.js dashboard is deployed on Vercel:
+- Node.js 22 or newer.
+- npm 10 or newer.
+- Local PostgreSQL 16 and Redis 7 through Docker Compose.
+- Dashboard: Next.js on Vercel.
+- API: Express, default port 4000.
 
-- Project: vyro-affiliate-engine
-- Production URL: https://vyro-affiliate-engine.vercel.app
-- Git source: main branch
-- Dashboard root: apps/dashboard
+## Health checks
 
-Pushes to main trigger a Vercel deployment. GitHub Actions separately runs workspace typecheck, tests, and build.
+- GET /health is a liveness probe. HTTP 200 means the API process is responding; it does not prove dependencies are available.
+- GET /health/ready is a readiness probe. It currently returns HTTP 503 with explicit not_configured checks for database, queue, object storage, and authentication. This is intentional until real dependency connections and verification are implemented.
+- Do not configure an orchestrator to treat /health as a readiness check.
 
-## Local development
+## Local startup
 
-Requirements: Node.js 22+, npm 10+, Docker.
+1. Copy .env.example to .env and provide local-only values.
+2. Run docker compose up -d.
+3. Run npm install.
+4. Run npm run dev for the dashboard.
+5. In another terminal, run npm run dev --workspace @vyro/api.
 
-1. Copy .env.example to .env.
-2. Start PostgreSQL and Redis with docker compose up -d.
-3. Install dependencies using npm install.
-4. Run the dashboard with npm run dev.
-5. Run the API separately with npm run dev --workspace @vyro/api.
+## Verification
 
-The API defaults to port 4000. Set APP_URL to the dashboard origin used by the browser.
+Run npm run typecheck, npm test, and npm run build from the repository root. GitHub Actions executes these checks on pushes to main and pull requests.
 
-## Production status and boundaries
+## Production guardrails
 
-Only the dashboard is deployed. The API, managed PostgreSQL, Redis/BullMQ workers, object storage, and scheduled jobs are not provisioned as production services. Dashboard values are static foundation indicators, not live telemetry.
-
-Before production API rollout:
-
-- Provision a persistent Node.js host and set environment variables.
-- Provision managed PostgreSQL and Redis.
-- Configure Prisma generation and reviewed database migrations.
-- Add authentication, authorization, rate limits, monitoring, and backups.
-- Store media in private object storage and use signed access URLs.
-- Run an end-to-end validation and rollback test.
-- Keep Shopee publishing disabled until its integration gate is cleared.
-
-Do not use Vercel request functions for long-running video renders. Rendering and queue workers need a persistent job-processing environment.
+- Dashboard deployment does not mean the API or database is deployed.
+- Keep Shopee publishing disabled until written authorization and official API scope verification are complete.
+- Never store credentials in source control or logs.
+- Dashboard metrics are placeholders until backed by persisted, timestamped records.

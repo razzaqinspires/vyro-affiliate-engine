@@ -10,8 +10,7 @@ export const app = express();
 
 app.disable("x-powered-by");
 app.use((_req, res, next) => {
-  const requestId = randomUUID();
-  res.setHeader("X-Request-ID", requestId);
+  res.setHeader("X-Request-ID", randomUUID());
   res.setHeader("Cache-Control", "no-store");
   next();
 });
@@ -29,10 +28,29 @@ app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok", service: "vyro-api", mode: config.NODE_ENV });
 });
 
+// Liveness confirms that the HTTP process responds. Readiness stays closed until
+// persistent services are provisioned and actively checked; env vars are not proof.
+app.get("/health/ready", (_req, res) => {
+  const checks = {
+    database: "not_configured",
+    queue: "not_configured",
+    objectStorage: "not_configured",
+    authentication: "not_configured",
+  } as const;
+
+  return res.status(503).json({
+    status: "not_ready",
+    ready: false,
+    service: "vyro-api",
+    checks,
+    reason: "Production dependencies have not been provisioned and verified.",
+  });
+});
+
 app.get("/api/v1/status", (_req, res) => {
   res.status(200).json({
     service: "vyro-api",
-    version: "0.2.0",
+    version: "0.3.0",
     dailyVideoTarget: 15,
     timezone: "Asia/Jakarta",
     contentValidation: "enabled",

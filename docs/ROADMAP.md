@@ -1,8 +1,8 @@
 # Roadmap
 
-## Phase 0 — Foundation (implemented, 0.2.0)
+## Phase 0 — Foundation (implemented, 0.3.0)
 
-Monorepo, deployed Next.js dashboard, Express API baseline, strict request validation, request IDs, CORS/security headers, Prisma schema, local PostgreSQL/Redis Compose, fail-closed Shopee publisher, GitHub CI, Dependabot, and documentation.
+Monorepo, deployed Next.js dashboard, Express API baseline, separate liveness/readiness checks, HTTP health tests, strict request validation, request IDs, CORS/security headers, Prisma schema, local PostgreSQL/Redis Compose, fail-closed Shopee publisher, GitHub CI, Dependabot, and documentation.
 
 ## Phase 1 — Product intake
 
@@ -24,6 +24,6 @@ Remain disabled until written Shopee approval and current official API documenta
 
 Add authorized impressions, clicks, conversions, commissions, and creative cohort analysis. Display only sourced, timestamped metrics.
 
-## Release 0.2.0 limitations
+## Release 0.3.0 limitations
 
-The content validation endpoint does not persist data. The API and database are not production-hosted. Authentication, background queues, media rendering, and live analytics remain future work.
+The content validation endpoint does not persist data. The API readiness endpoint intentionally remains HTTP 503 until database, queue, object storage, and authentication are implemented and verified. The API and database are not production-hosted. Authentication, background queues, media rendering, and live analytics remain future work.

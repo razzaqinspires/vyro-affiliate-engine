@@ -1,14 +1,9 @@
 {
   "name": "vyro-affiliate-engine",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
-  "overrides": {
-    "rollup": "4.69.2"
-  },
+  "workspaces": ["apps/*", "packages/*"],
+  "overrides": { "rollup": "4.69.2" },
   "scripts": {
     "dev": "npm run dev --workspace @vyro/dashboard",
     "build": "npm run build --workspaces --if-present",
@@ -18,8 +13,5 @@
     "db:generate": "npm run db:generate --workspace @vyro/api",
     "db:migrate": "npm run db:migrate --workspace @vyro/api"
   },
-  "engines": {
-    "node": ">=22.0.0",
-    "npm": ">=10.0.0"
-  }
+  "engines": { "node": ">=22.0.0", "npm": ">=10.0.0" }
 }

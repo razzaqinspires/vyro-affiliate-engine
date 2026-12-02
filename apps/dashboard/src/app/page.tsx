@@ -27,7 +27,7 @@ export default function Home() {
           <a href="#governance">Governance</a>
           <a href="#system">System</a>
         </nav>
-        <span className="release-pill"><i /> FOUNDATION v0.2.0</span>
+        <span className="release-pill"><i /> FOUNDATION v0.3.0</span>
       </header>
 
       <section className="hero" id="overview">
@@ -107,7 +107,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <span>VYRO MEDIA SYSTEMS <small>· AFFILIATE ENGINE v0.2.0</small></span>
+        <span>VYRO MEDIA SYSTEMS <small>· AFFILIATE ENGINE v0.3.0</small></span>
         <span>ASIA/JAKARTA <i /> BUILT FOR CONTROL</span>
       </footer>
     </main>
