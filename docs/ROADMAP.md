@@ -1,19 +1,29 @@
 # Roadmap
 
-## Phase 0 — Foundation
-Monorepo, dashboard, API starter, Prisma schema, content lifecycle, 15/day target, fail-closed publisher, and docs.
+## Phase 0 — Foundation (implemented, 0.2.0)
 
-## Phase 1 — Showcase intake
-Verify authorized Shopee affiliate access; implement documented read scopes only; support CSV/manual import and provenance; normalize title, image, price, commission, URL, availability.
+Monorepo, deployed Next.js dashboard, Express API baseline, strict request validation, request IDs, CORS/security headers, Prisma schema, local PostgreSQL/Redis Compose, fail-closed Shopee publisher, GitHub CI, Dependabot, and documentation.
+
+## Phase 1 — Product intake
+
+Build manual/CSV import first. Verify authorized affiliate data access. Add provenance, normalization, validation, duplicate detection, and product lifecycle persistence.
 
 ## Phase 2 — AI content factory
-Script/hook/caption/hashtag generation; image/video adapters; Indonesian TTS; subtitles and FFmpeg rendering; product-claim checks and asset provenance.
 
-## Phase 3 — Scheduling
-Asia/Jakarta calendar, 15/day planning capacity, approvals, duplicate detection, manual publishing handoff.
+Add provider adapters for scripts, hooks, captions, image, video, Indonesian voice, subtitles, and FFmpeg rendering. Add content-claim checks, source references, asset metadata, and generation cost tracking.
+
+## Phase 3 — Scheduling and review
+
+Build an Asia/Jakarta content calendar, the 15/day planning target, approval states, asset QC, duplicate prevention, and manual publishing handoff.
 
 ## Phase 4 — Official publishing
-Only after written Shopee approval and current API documentation review. Verify upload, product attachment, status, and analytics scopes separately. Maintain kill switch, quota controls, audit trail, human override.
+
+Remain disabled until written Shopee approval and current official API documentation have been reviewed. Verify showcase read, upload, product attachment, status, and analytics scopes separately. Require OAuth lifecycle, quotas, a kill switch, human approval, and audit trail.
 
 ## Phase 5 — Analytics
-Authorized impressions, clicks, conversions, commissions, and creative cohort analysis.
+
+Add authorized impressions, clicks, conversions, commissions, and creative cohort analysis. Display only sourced, timestamped metrics.
+
+## Release 0.2.0 limitations
+
+The content validation endpoint does not persist data. The API and database are not production-hosted. Authentication, background queues, media rendering, and live analytics remain future work.
