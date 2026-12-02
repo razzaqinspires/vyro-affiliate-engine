@@ -27,6 +27,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Verify Rollup resolution
+        run: npm ls rollup --all
       - name: Typecheck all workspaces
         run: npm run typecheck
       - name: Run tests

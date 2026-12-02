@@ -15,16 +15,17 @@ The dashboard is deployed. The API, PostgreSQL, Redis workers, and media storage
 
 ## What is implemented
 
-- Next.js dashboard deployed on Vercel.
+- Redesigned responsive Next.js dashboard deployed on Vercel.
 - Node.js + Express API foundation.
 - Request ID middleware, JSON body size limit, fixed-origin CORS, security headers, 404/error responses.
-- Content request validation endpoint that validates input without persisting it.
+- Strict content and Shopee request validation; content validation does not persist data.
 - Fail-closed Shopee publisher that always returns HTTP 423 (Locked).
 - Prisma data model for products, content jobs, assets, and audit events.
 - Docker Compose for local PostgreSQL 16 and Redis 7.
 - GitHub Actions CI for typecheck, tests, and builds.
 - Dependabot weekly dependency update checks.
 - Shared content lifecycle contracts and project documentation.
+- Root dependency override for Rollup 4.69.2 after CI encountered a 404 for the 4.69.3 tarball.
 
 ## Not implemented yet
 
@@ -75,25 +76,11 @@ The API defaults to http://localhost:4000.
 - POST /api/v1/content/validate — validate a content-job payload; response explicitly states persisted=false.
 - POST /api/v1/publishing/shopee — always blocked with HTTP 423 until the official integration gate is cleared.
 
-Example content validation payload:
-
-   {
-     "productId": "manual-product-001",
-     "title": "Review produk untuk video pendek",
-     "hook": "Masalah yang diselesaikan produk ini",
-     "caption": "Draft caption",
-     "hashtags": ["#affiliate"]
-   }
-
 ## Verification
 
-GitHub Actions runs:
+GitHub Actions runs dependency installation, Rollup resolution checks, workspace typecheck, tests, and builds.
 
-- npm run typecheck
-- npm test
-- npm run build
-
-The first Vercel dependency installation reported 13 vulnerabilities (4 moderate, 7 high, 2 critical). That report has not yet been remediated or re-audited. Review with npm audit, update affected dependencies deliberately, then commit the generated package lockfile before treating dependency health as resolved.
+The first Vercel dependency installation reported 13 vulnerabilities (4 moderate, 7 high, 2 critical). That report has not yet been remediated or re-audited. Review with npm audit, update affected dependencies deliberately, then commit the generated package lockfile before treating dependency health and reproducibility as resolved.
 
 ## Security and publishing policy
 
