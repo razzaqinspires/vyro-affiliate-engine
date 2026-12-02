@@ -95,3 +95,9 @@ Never commit .env files, API keys, cookies, access tokens, or account identifier
 - docs/ROADMAP.md
 - docs/SECURITY.md
 - docs/SHOPEE_INTEGRATION_GATE.md
+
+## Automation notes
+
+- Dependabot opens dependency update pull requests; major-version updates require compatibility review and are not auto-merged.
+- Vercel Preview builds are skipped for `dependabot/*` branches to protect the Hobby build quota. GitHub Actions remains responsible for typecheck, tests, and production build verification on those pull requests.
+- Main-branch pushes continue to trigger Production deployments.
